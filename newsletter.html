@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Newsletter - Fly Holistic Schools</title>
+    <meta name="description" content="Stay updated with the latest news and events from Fly Holistic Schools.">
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    
+    <!-- Animation Libraries -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #0a0a2a; /* Dark blue for space theme */
+            overflow-x: hidden;
+        }
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            z-index: -1;
+            pointer-events: none;
+        }
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle linear infinite;
+        }
+        @keyframes twinkle {
+            0% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1); }
+            100% { opacity: 0; transform: scale(0.5); }
+        }
+        
+        /* Shooting stars animation */
+        .shooting-star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: linear-gradient(45deg, #fff, transparent);
+            border-radius: 50%;
+            animation: shoot 3s linear infinite;
+        }
+        @keyframes shoot {
+            0% {
+                transform: translateX(-100px) translateY(100px);
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(300px) translateY(-300px);
+                opacity: 0;
+            }
+        }
+        
+        /* Galaxy background effect */
+        .galaxy-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at center, rgba(138, 43, 226, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(30, 144, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 20% 80%, rgba(255, 20, 147, 0.1) 0%, transparent 50%);
+            animation: galaxyRotate 60s linear infinite;
+            z-index: -2;
+        }
+        @keyframes galaxyRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .newsletter-hero {
+            position: relative;
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            overflow: hidden;
+        }
+        .newsletter-hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            z-index: 1;
+            position: relative;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        @keyframes glow {
+            from { text-shadow: 0 0 20px rgba(255, 255, 255, 0.5); }
+            to { text-shadow: 0 0 30px rgba(255, 255, 255, 0.8), 0 0 40px rgba(138, 43, 226, 0.5); }
+        }
+        
+        .newsletter-hero p {
+            font-size: 1.4rem;
+            z-index: 1;
+            position: relative;
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .newsletter-content {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, #1a1a3a 0%, #2a2a4a 100%);
+            color: #f3f4f6;
+            position: relative;
+        }
+        
+        .newsletter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+        
+        .newsletter-item {
+            background: linear-gradient(135deg, #2a2a4a, #3a3a5a);
+            padding: 3rem;
+            margin-bottom: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .newsletter-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .newsletter-item:hover::before {
+            left: 100%;
+        }
+        
+        .newsletter-item:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+        }
+        
+        .newsletter-item h3 {
+            color: #8bb4c7;
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .newsletter-item .date {
+            font-size: 1rem;
+            color: #ccc;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .newsletter-item .date::before {
+            content: '📅';
+            font-size: 1.2rem;
+        }
+        
+        .newsletter-item p {
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .newsletter-item a {
+            color: #059669;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1.5rem;
+            background: rgba(5, 150, 105, 0.1);
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .newsletter-item a:hover {
+            background: rgba(5, 150, 105, 0.2);
+            transform: translateX(5px);
+        }
+        
+        .newsletter-categories {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 4rem;
+            flex-wrap: wrap;
+        }
+        
+        .category-btn {
+            padding: 0.8rem 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .category-btn:hover,
+        .category-btn.active {
+            background: rgba(138, 43, 226, 0.3);
+            border-color: rgba(138, 43, 226, 0.5);
+            transform: translateY(-2px);
+        }
+        
+        .newsletter-search {
+            max-width: 500px;
+            margin: 0 auto 4rem;
+            position: relative;
+        }
+        
+        .newsletter-search input {
+            width: 100%;
+            padding: 1rem 3rem 1rem 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 25px;
+            color: white;
+            font-size: 1.1rem;
+            backdrop-filter: blur(10px);
+        }
+        
+        .newsletter-search input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .newsletter-search button {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: linear-gradient(135deg, #059669, #8bb4c7);
+            border: none;
+            padding: 0.8rem;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .newsletter-search button:hover {
+            transform: translateY(-50%) scale(1.1);
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .newsletter-hero h1 {
+                font-size: 2.5rem;
+            }
+            .newsletter-hero p {
+                font-size: 1.1rem;
+            }
+            .newsletter-grid {
+                grid-template-columns: 1fr;
+            }
+            .newsletter-item {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <img src="assets/images/extracted_logo.png" alt="Fly Holistic Schools Logo" class="logo-img">
+                    <div class="logo-text">
+                        <h1>FLY HOLISTIC SCHOOLS</h1>
+                        <p>A BITS Pilani Alumnus Initiative</p>
+                    </div>
+                </div>
+                
+                <ul class="nav-menu" id="nav-menu">
+                    <li class="nav-item">
+                        <a href="index.html#home" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="index.html#about" class="nav-link">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="index.html#academics" class="nav-link">Academics</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="index.html#admissions" class="nav-link">Admissions</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="index.html#gallery" class="nav-link">Gallery</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="index.html#contact" class="nav-link">Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="newsletter.html" class="nav-link active">Newsletter</a>
+                    </li>
+                </ul>
+                
+                <div class="nav-toggle" id="nav-toggle">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Newsletter Hero Section -->
+    <section class="newsletter-hero">
+        <div class="galaxy-bg"></div>
+        <div class="stars" id="stars-container"></div>
+        <div class="container" data-aos="fade-up">
+            <h1>Our Latest Newsletters</h1>
+            <p>Stay informed with the latest updates, events, and achievements from Fly Holistic Schools.</p>
+        </div>
+    </section>
+
+    <!-- Newsletter Content Section -->
+    <section class="newsletter-content">
+        <div class="container">
+            <!-- Search Bar -->
+            <div class="newsletter-search" data-aos="fade-up">
+                <input type="text" placeholder="Search newsletters..." id="searchInput">
+                <button type="button" onclick="searchNewsletters()">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+
+            <!-- Category Filters -->
+            <div class="newsletter-categories" data-aos="fade-up" data-aos-delay="100">
+                <button class="category-btn active" onclick="filterCategory('all')">All</button>
+                <button class="category-btn" onclick="filterCategory('academic')">Academic</button>
+                <button class="category-btn" onclick="filterCategory('events')">Events</button>
+                <button class="category-btn" onclick="filterCategory('community')">Community</button>
+                <button class="category-btn" onclick="filterCategory('achievements')">Achievements</button>
+            </div>
+
+            <!-- Newsletter Grid -->
+            <div class="newsletter-grid">
+                <div class="newsletter-item" data-aos="fade-up" data-aos-delay="100" data-category="events">
+                    <h3>Summer Camp 2025 Highlights</h3>
+                    <p class="date">August 1, 2025</p>
+                    <p>Relive the excitement of our annual Summer Camp! This newsletter features photos, testimonials, and a summary of all the fun and learning activities. From robotics workshops to outdoor adventures, our students had an unforgettable summer experience filled with creativity and discovery.</p>
+                    <a href="#" onclick="openNewsletter('summer-camp-2025')">Read More <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <div class="newsletter-item" data-aos="fade-up" data-aos-delay="200" data-category="achievements">
+                    <h3>Academic Achievements & Awards</h3>
+                    <p class="date">July 15, 2025</p>
+                    <p>Celebrating the outstanding academic achievements of our students! This edition highlights top performers, scholarship recipients, and our school's success in various academic competitions. We are proud of their dedication and hard work that continues to set new standards of excellence.</p>
+                    <a href="#" onclick="openNewsletter('academic-achievements-2025')">Read More <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <div class="newsletter-item" data-aos="fade-up" data-aos-delay="300" data-category="community">
+                    <h3>Community Outreach Programs</h3>
+                    <p class="date">June 20, 2025</p>
+                    <p>Discover how Fly Holistic Schools is making a difference in the community. This newsletter showcases our recent outreach initiatives, including charity drives, environmental clean-ups, and volunteer efforts by our students and staff. Together, we're building a better tomorrow.</p>
+                    <a href="#" onclick="openNewsletter('community-outreach-2025')">Read More <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <div class="newsletter-item" data-aos="fade-up" data-aos-delay="400" data-category="events">
+                    <h3>Upcoming Events & Important Dates</h3>
+                    <p class="date">May 5, 2025</p>
+                    <p>Mark your calendars! This newsletter provides a comprehensive list of upcoming school events, parent-teacher conferences, and important academic dates. Stay connected and don't miss out on any school activities that matter to your child's educational journey.</p>
+                    <a href="#" onclick="openNewsletter('upcoming-events-2025')">Read More <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <div class="newsletter-item" data-aos="fade-up" data-aos-delay="500" data-category="academic">
+                    <h3>New STEM Laboratory Inauguration</h3>
+                    <p class="date">April 10, 2025</p>
+                    <p>We're excited to announce the opening of our state-of-the-art STEM laboratory! Equipped with the latest technology and innovative learning tools, this facility will enhance our students' hands-on learning experience in science, technology, engineering, and mathematics.</p>
+                    <a href="#" onclick="openNewsletter('stem-lab-inauguration')">Read More <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <div class="newsletter-item" data-aos="fade-up" data-aos-delay="600" data-category="achievements">
+                    <h3>International Science Olympiad Success</h3>
+                    <p class="date">March 18, 2025</p>
+                    <p>Our students have made us proud by securing top positions in the International Science Olympiad! This newsletter celebrates their remarkable achievements and the dedicated efforts of our faculty members who guided them to success on the global stage.</p>
+                    <a href="#" onclick="openNewsletter('science-olympiad-success')">Read More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="assets/images/extracted_logo.png" alt="Fly Holistic Schools Logo">
+                    <p>A BITS Pilani Alumnus Initiative</p>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html#home">Home</a></li>
+                        <li><a href="index.html#about">About Us</a></li>
+                        <li><a href="index.html#academics">Academics</a></li>
+                        <li><a href="index.html#admissions">Admissions</a></li>
+                        <li><a href="index.html#gallery">Gallery</a></li>
+                        <li><a href="index.html#contact">Contact Us</a></li>
+                        <li><a href="newsletter.html">Newsletter</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 School Lane, Education City, India</p>
+                    <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+                    <p><i class="fas fa-envelope"></i> info@flyholisticschools.edu</p>
+                </div>
+                <div class="footer-social">
+                    <h3>Follow Us</h3>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Fly Holistic Schools. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://unpkg.com/swiper@8/swiper-bundle.min.js"></script>
+    <script src="assets/js/script.js"></script>
+    <script>
+        // Stars animation for newsletter page
+        function createStars() {
+            const starsContainer = document.getElementById('stars-container');
+            if (!starsContainer) return;
+
+            const numStars = 150;
+            for (let i = 0; i < numStars; i++) {
+                let star = document.createElement('div');
+                star.className = 'star';
+                star.style.width = `${Math.random() * 3 + 1}px`;
+                star.style.height = star.style.width;
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+                star.style.animationDuration = `${Math.random() * 3 + 2}s`;
+                star.style.animationDelay = `${Math.random() * 2}s`;
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Create shooting stars
+        function createShootingStars() {
+            const starsContainer = document.getElementById('stars-container');
+            if (!starsContainer) return;
+
+            setInterval(() => {
+                let shootingStar = document.createElement('div');
+                shootingStar.className = 'shooting-star';
+                shootingStar.style.left = `${Math.random() * 100}%`;
+                shootingStar.style.top = `${Math.random() * 50}%`;
+                shootingStar.style.animationDelay = `${Math.random() * 2}s`;
+                starsContainer.appendChild(shootingStar);
+
+                // Remove shooting star after animation
+                setTimeout(() => {
+                    if (shootingStar.parentNode) {
+                        shootingStar.remove();
+                    }
+                }, 3000);
+            }, 2000);
+        }
+
+        // Filter newsletters by category
+        function filterCategory(category) {
+            const items = document.querySelectorAll('.newsletter-item');
+            const buttons = document.querySelectorAll('.category-btn');
+            
+            // Update active button
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Filter items
+            items.forEach(item => {
+                if (category === 'all' || item.getAttribute('data-category') === category) {
+                    item.style.display = 'block';
+                    item.style.animation = 'fadeIn 0.5s ease-in-out';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Search newsletters
+        function searchNewsletters() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const items = document.querySelectorAll('.newsletter-item');
+            
+            items.forEach(item => {
+                const title = item.querySelector('h3').textContent.toLowerCase();
+                const content = item.querySelector('p:not(.date)').textContent.toLowerCase();
+                
+                if (title.includes(searchTerm) || content.includes(searchTerm)) {
+                    item.style.display = 'block';
+                    item.style.animation = 'fadeIn 0.5s ease-in-out';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Open newsletter (placeholder function)
+        function openNewsletter(newsletterId) {
+            // Create modal or redirect to newsletter page
+            alert(`Opening newsletter: ${newsletterId}\n\nThis would typically open the full newsletter content in a modal or new page.`);
+        }
+
+        // Real-time search
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('searchInput');
+            if (searchInput) {
+                searchInput.addEventListener('input', function() {
+                    const searchTerm = this.value.toLowerCase();
+                    const items = document.querySelectorAll('.newsletter-item');
+                    
+                    items.forEach(item => {
+                        const title = item.querySelector('h3').textContent.toLowerCase();
+                        const content = item.querySelector('p:not(.date)').textContent.toLowerCase();
+                        
+                        if (searchTerm === '' || title.includes(searchTerm) || content.includes(searchTerm)) {
+                            item.style.display = 'block';
+                            item.style.animation = 'fadeIn 0.5s ease-in-out';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            }
+        });
+
+        // Initialize animations
+        createStars();
+        createShootingStars();
+
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+        });
+
+        // Mobile navigation toggle (from main script)
+        const navToggle = document.getElementById('nav-toggle');
+        const navMenu = document.getElementById('nav-menu');
+
+        if (navToggle && navMenu) {
+            navToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+                navToggle.classList.toggle('active');
+            });
+
+            // Close mobile menu when clicking on a link
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    navMenu.classList.remove('active');
+                    navToggle.classList.remove('active');
+                });
+            });
+        }
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(255, 255, 255, 0.98)';
+                header.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.15)';
+            } else {
+                header.style.background = 'rgba(255, 255, 255, 0.95)';
+                header.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
+            }
+        });
+    </script>
+</body>
+</html>
+
